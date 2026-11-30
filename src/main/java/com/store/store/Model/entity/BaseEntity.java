@@ -19,6 +19,15 @@ public abstract class BaseEntity {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @Version
+    private Long versionId;
+
+    @Column(name = "editing")
+    private boolean editing = false;
+
+    @Column(name = "is_deleted")
+    private boolean isDeleted = false;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
