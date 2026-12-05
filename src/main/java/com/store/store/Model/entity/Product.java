@@ -20,9 +20,6 @@ import java.math.BigDecimal;
         @NamedQuery(name = "Product.findByName",
                 query = "SELECT p FROM Product p WHERE p.name = :name AND p.isDeleted = false"),
 
-        @NamedQuery(name = "Product.findById",
-                query = "SELECT p FROM Product p WHERE p.id = :id AND p.isDeleted = false"),
-
         @NamedQuery(name = "Product.findByCategoryId",
                 query = "SELECT p FROM Product p WHERE p.categoryId = :categoryId AND p.isDeleted = false"),
 
@@ -44,7 +41,7 @@ public class Product extends BaseEntity {
   private Long categoryId;
 
   @Column(name = "is_active")
-  private boolean isActive;
+  private boolean isActive = true;
 
 
 }

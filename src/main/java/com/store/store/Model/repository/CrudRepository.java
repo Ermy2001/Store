@@ -26,6 +26,14 @@ public class CrudRepository<T extends BaseEntity, I> implements AutoCloseable {
         transaction.commit();
     }
 
+    public T findById(I id) {
+        T entity = entityManager.find(clazz, id);
+        if (entity == null || entity.isDeleted()) {
+            return null;
+        }
+        return entity;
+    }
+
     public List<T> findAll() {
         String query = "select t from " + clazz.getSimpleName() + " t where t.isDeleted = false";
         return entityManager.createQuery(query, clazz).getResultList();
@@ -63,10 +71,9 @@ public class CrudRepository<T extends BaseEntity, I> implements AutoCloseable {
     public void softDelete(I id) {
         EntityTransaction transaction = entityManager.getTransaction();
         transaction.begin();
-
         T entity = entityManager.find(clazz, id);
         if (entity != null) {
-            entityManager.merge(entity);
+            entity.setDeleted(true);
         }
         transaction.commit();
     }
