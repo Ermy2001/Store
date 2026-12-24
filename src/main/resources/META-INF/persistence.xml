@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence"
              version="3.1">
+    <persistence-unit name="shop-unit" transaction-type="JTA">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <jta-data-source>jdbc/JtaDataSource</jta-data-source>
+
+        <class>com.store.store.Model.entity.User</class>
+        <class>com.store.store.Model.entity.Role</class>
+        <class>com.store.store.Model.entity.Category</class>
+        <class>com.store.store.Model.entity.Product</class>
+        <class>com.store.store.Model.entity.Invoice</class>
+        <class>com.store.store.Model.entity.InvoiceItem</class>
+
+        <properties>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.OracleDialect"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+
+
+<!--
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.1">
     <persistence-unit name="shop-unit" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
@@ -8,6 +32,8 @@
         <class>com.store.store.Model.entity.Role</class>
         <class>com.store.store.Model.entity.Category</class>
         <class>com.store.store.Model.entity.Product</class>
+        <class>com.store.store.Model.entity.Invoice</class>
+        <class>com.store.store.Model.entity.InvoiceItem</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="oracle.jdbc.OracleDriver"/>
@@ -17,8 +43,7 @@
 
             <property name="hibernate.dialect" value="org.hibernate.dialect.OracleDialect"/>
             <property name="hibernate.show_sql" value="true"/>
-
-<!--            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>-->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
         </properties>
     </persistence-unit>
-</persistence>
+</persistence>-->

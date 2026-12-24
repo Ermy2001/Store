@@ -2,15 +2,8 @@ package com.store.store.Controller.api;
 
 import com.store.store.Model.entity.Product;
 import com.store.store.Model.service.CrudService;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.DELETE;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.*;
 
 import java.util.List;
 
@@ -53,6 +46,23 @@ public class ProductApi {
         try (CrudService<Product> service = new CrudService<>(Product.class)) {
             service.save(product);
             return Response.status(Response.Status.CREATED).entity(product).build();
+        }
+    }
+
+    // PUT /api/products/1
+    @PUT
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Path("/{id}")
+    public Response update(@PathParam("id") Long id, Product product) {
+        try (CrudService<Product> service = new CrudService<>(Product.class)) {
+            Product existing = service.findById(id);
+            if (existing == null) {
+                return Response.status(Response.Status.NOT_FOUND).build();
+            }
+
+            product.setId(id);
+            service.update(product);
+            return Response.ok().entity(product).build();
         }
     }
 
