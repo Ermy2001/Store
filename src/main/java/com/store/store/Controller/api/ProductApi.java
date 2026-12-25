@@ -1,38 +1,39 @@
 package com.store.store.Controller.api;
 
 import com.store.store.Model.entity.Product;
-import com.store.store.Model.service.CrudService;
+import com.store.store.Model.service.ProductService;
+import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.*;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
 
+@Slf4j
 @Path("/products")
 @Produces(MediaType.APPLICATION_JSON)
 public class ProductApi {
 
+    @Inject
+    private ProductService productService;
+
     // GET /api/products
     @GET
     public Response findAll() {
-        try (CrudService<Product> service = new CrudService<>(Product.class)) {
-            List<Product> products = service.findAll();
-            return Response.ok().entity(products).build();
-        }
+        List<Product> products = productService.findAll();
+        log.info("findAll called, size={}", products.size());
+        return Response.ok(products).build();
     }
 
     // GET /api/products/1
     @GET
     @Path("/{id}")
     public Response findById(@PathParam("id") Long id) {
-        try (CrudService<Product> service = new CrudService<>(Product.class)) {
-            Product product = service.findById(id);
-
-            if (product == null) {
-                return Response.status(Response.Status.NOT_FOUND).build();
-            }
-
-            return Response.ok().entity(product).build();
+        Product product = productService.findById(id);
+        if (product == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
+        return Response.ok(product).build();
     }
 
     // POST /api/products
@@ -42,11 +43,8 @@ public class ProductApi {
         if (product == null) {
             return Response.status(Response.Status.BAD_REQUEST).build();
         }
-
-        try (CrudService<Product> service = new CrudService<>(Product.class)) {
-            service.save(product);
-            return Response.status(Response.Status.CREATED).entity(product).build();
-        }
+        Product saved = productService.save(product);
+        return Response.status(Response.Status.CREATED).entity(saved).build();
     }
 
     // PUT /api/products/1
@@ -54,29 +52,23 @@ public class ProductApi {
     @Consumes(MediaType.APPLICATION_JSON)
     @Path("/{id}")
     public Response update(@PathParam("id") Long id, Product product) {
-        try (CrudService<Product> service = new CrudService<>(Product.class)) {
-            Product existing = service.findById(id);
-            if (existing == null) {
-                return Response.status(Response.Status.NOT_FOUND).build();
-            }
-
-            product.setId(id);
-            service.update(product);
-            return Response.ok().entity(product).build();
+        Product existing = productService.findById(id);
+        if (existing == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
+        product.setId(id);
+        Product updated = productService.update(product);
+        return Response.ok(updated).build();
     }
 
     // DELETE /api/products/1
     @DELETE
     @Path("/{id}")
     public Response delete(@PathParam("id") Long id) {
-        try (CrudService<Product> service = new CrudService<>(Product.class)) {
-            if (service.findById(id) == null) {
-                return Response.status(Response.Status.NOT_FOUND).build();
-            }
-
-            service.delete(id);
-            return Response.noContent().build();
+        if (productService.findById(id) == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
+        productService.delete(id);
+        return Response.noContent().build();
     }
 }
