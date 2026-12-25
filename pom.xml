@@ -126,7 +126,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!--Taglibs-->
+        <!--Taglib-->
         <dependency>
             <groupId>org.apache.taglibs</groupId>
             <artifactId>taglibs-standard-spec</artifactId>

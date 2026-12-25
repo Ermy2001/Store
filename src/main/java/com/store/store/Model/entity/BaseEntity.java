@@ -23,10 +23,13 @@ public abstract class BaseEntity {
     private Long versionId;
 
     @Column(name = "editing")
-    private boolean editing = false;
+    private boolean editing;
 
     @Column(name = "is_deleted")
-    private boolean isDeleted = false;
+    private boolean isDeleted;
+
+    @Column(name = "locked")
+    private boolean locked;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

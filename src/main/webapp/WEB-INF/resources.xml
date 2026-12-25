@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <Resource id="jdbc/JtaDataSource" type="DataSource">
+        JdbcDriver = oracle.jdbc.OracleDriver
+        JdbcUrl = jdbc:oracle:thin:@localhost:1521:XE
+        Username = java
+        Password = java123
+        JtaManaged = true
+    </Resource>
+</resources>
