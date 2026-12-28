@@ -2,7 +2,6 @@ package com.store.store.Model.service;
 
 import com.store.store.Model.entity.BaseEntity;
 import com.store.store.Model.repository.CrudRepository;
-
 import java.util.List;
 import java.util.Map;
 

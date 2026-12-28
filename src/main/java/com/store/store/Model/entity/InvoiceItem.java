@@ -1,6 +1,5 @@
 package com.store.store.Model.entity;
 
-
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
